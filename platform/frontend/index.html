@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupplyChain Sentinel — SBOM &amp; Vulnerability Risk Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">&#x1F6E1;&#xFE0F;</div>
+        <div>
+          <div class="brand-title">SupplyChain</div>
+          <div class="brand-sub">Sentinel</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="overview">Overview</button>
+        <button class="nav-btn" data-view="sbom">SBOM Components</button>
+        <button class="nav-btn" data-view="policy">Policy &amp; VEX</button>
+        <button class="nav-btn" data-view="reports">Reports &amp; Export</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="env-label">Scanner Environment</div>
+        <div id="scanner-status-pill" class="env-pill">Checking...</div>
+        <p class="env-hint">
+          Educational SBOM + SSVC-inspired risk prioritization platform.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>SBOM-Driven Vulnerability Risk Dashboard</h1>
+          <p class="subtitle">
+            Target: <code>demo-app</code> &bull; Format: CycloneDX JSON &bull; Intelligence: CVSS + EPSS + CISA KEV
+          </p>
+        </div>
+
+        <div class="actions">
+          <span id="mode-badge" class="mode-badge mode-unknown">No Scan Loaded</span>
+          <button id="btn-scan-auto" class="btn btn-primary" title="Generate SBOM + scan + live EPSS/KEV">
+            Run Scan (Auto)
+          </button>
+          <button id="btn-scan-showcase" class="btn btn-secondary" title="Offline-safe 4-decision demonstration showcase">
+            Offline Showcase
+          </button>
+        </div>
+      </header>
+
+      <div id="status-banner" class="banner hidden"></div>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <section id="view-overview" class="view active">
+        <!-- 9 KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Dependencies</div>
+            <div id="kpi-deps" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Detected Vulnerabilities</div>
+            <div id="kpi-vulns" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card accent-critical">
+            <div class="kpi-label">Critical Severity</div>
+            <div id="kpi-critical" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card accent-high">
+            <div class="kpi-label">High Severity</div>
+            <div id="kpi-high" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card accent-kev">
+            <div class="kpi-label">Actively Exploited (KEV)</div>
+            <div id="kpi-kev" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card accent-critical">
+            <div class="kpi-label">Fix Immediately</div>
+            <div id="kpi-fix" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card accent-high">
+            <div class="kpi-label">Schedule Remediation</div>
+            <div id="kpi-schedule" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card accent-medium">
+            <div class="kpi-label">Monitor</div>
+            <div id="kpi-monitor" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card accent-safe">
+            <div class="kpi-label">Not Affected (VEX)</div>
+            <div id="kpi-not-affected" class="kpi-value">0</div>
+          </div>
+        </div>
+
+        <!-- 3 Charts -->
+        <div class="charts-grid">
+          <div class="panel">
+            <h3>Vulnerabilities by Severity</h3>
+            <div class="chart-wrap"><canvas id="chart-severity"></canvas></div>
+          </div>
+          <div class="panel">
+            <h3>Vulnerabilities by Remediation Decision</h3>
+            <div class="chart-wrap"><canvas id="chart-decision"></canvas></div>
+          </div>
+          <div class="panel panel-wide">
+            <h3>CVSS Severity vs. EPSS Exploitation Probability</h3>
+            <div class="chart-wrap"><canvas id="chart-cvss-epss"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Findings Table -->
+        <div class="panel">
+          <div class="table-header">
+            <h3>Vulnerability Findings &amp; Decisions</h3>
+            <div class="table-controls">
+              <input id="finding-search" type="search" placeholder="Filter by CVE or package..." />
+              <select id="decision-filter">
+                <option value="ALL">All Decisions</option>
+                <option value="FIX IMMEDIATELY">FIX IMMEDIATELY</option>
+                <option value="SCHEDULE REMEDIATION">SCHEDULE REMEDIATION</option>
+                <option value="MONITOR">MONITOR</option>
+                <option value="NOT AFFECTED">NOT AFFECTED</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>CVE</th>
+                  <th>Component</th>
+                  <th>CVSS</th>
+                  <th>EPSS (30d)</th>
+                  <th>CISA KEV</th>
+                  <th>Reachability</th>
+                  <th>Decision</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="findings-tbody">
+                <tr><td colspan="8" class="empty">Loading dashboard data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SBOM COMPONENTS -->
+      <section id="view-sbom" class="view">
+        <div class="panel">
+          <div class="table-header">
+            <div>
+              <h3>CycloneDX SBOM Components</h3>
+              <p id="sbom-meta" class="muted">No SBOM loaded yet.</p>
+            </div>
+            <input id="sbom-search" type="search" placeholder="Search component or PURL..." />
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Version</th>
+                  <th>Relationship</th>
+                  <th>Package URL (PURL)</th>
+                  <th>Licenses</th>
+                </tr>
+              </thead>
+              <tbody id="sbom-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: POLICY & VEX -->
+      <section id="view-policy" class="view">
+        <div class="two-col">
+          <div class="panel">
+            <h3>SSVC-Inspired Policy Configuration</h3>
+            <p id="policy-disclaimer" class="muted"></p>
+            <pre id="policy-json" class="code-box"></pre>
+          </div>
+          <div class="panel">
+            <h3>CycloneDX VEX Statements (Not Affected)</h3>
+            <p class="muted">
+              Generated strictly when technical evidence proves vulnerable code is not reachable.
+            </p>
+            <pre id="vex-json" class="code-box"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: REPORTS & EXPORTS -->
+      <section id="view-reports" class="view">
+        <div class="panel">
+          <h3>Generated Artifacts &amp; Exports</h3>
+          <p class="muted">Download machine-readable JSON, CycloneDX SBOM/VEX, or the HTML summary report.</p>
+          <div id="exports-grid" class="exports-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">CVE Details</h2>
+          <p id="modal-subtitle" class="muted"></p>
+        </div>
+        <button id="modal-close" class="btn-icon" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+</body>
+</html>

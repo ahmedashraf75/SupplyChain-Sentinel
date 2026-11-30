@@ -1,0 +1,16 @@
+{
+  "name": "supplychain-sentinel-demo-app",
+  "version": "1.0.0",
+  "description": "Target Node.js Express application analyzed by SupplyChain Sentinel",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "axios": "0.21.1",
+    "express": "4.17.1",
+    "helmet": "4.6.0",
+    "lodash": "4.17.20",
+    "minimist": "1.2.5"
+  }
+}

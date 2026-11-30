@@ -2,6 +2,9 @@
 
 **SBOM-Driven Vulnerability Management for the Software Supply Chain**
 
+* **Live Demo (Render Free Tier):** https://supplychain-sentinel.onrender.com *(free instance sleeps after 15 minutes of inactivity; first request may take ~30–50 seconds to wake up)*
+* **Repository:** https://github.com/ahmedashraf75/SupplyChain-Sentinel
+
 > An educational cybersecurity risk assessment platform built to demonstrate CycloneDX SBOM generation, vulnerability scanning & correlation, threat intelligence enrichment (CVSS, EPSS, CISA KEV), static reachability analysis, transparent SSVC-inspired risk prioritization, and CycloneDX VEX reporting.
 
 ---
@@ -193,11 +196,14 @@ Notice how **CVSS 9.8 (`minimist`)** is *not* blindly placed at #1 above an acti
 
 ## 15. Free Cloud Hosting (Render / Docker)
 
-This repository includes a [Dockerfile](Dockerfile) and [render.yaml](render.yaml) (configured with `plan: free` and `AUTO_SEED_ON_START=1`).
-To host it for free on **Render** (no credit card required for free web services):
-1. Push your repository to GitHub (already at `ahmedashraf75/SupplyChain-Sentinel`).
+**Live Deployment:** https://supplychain-sentinel.onrender.com (hosted on Render's Free Docker tier using [Dockerfile](Dockerfile) and [render.yaml](render.yaml) with `AUTO_SEED_ON_START=1`).
+
+> **Note:** Render's free tier spins down after 15 minutes of inactivity, so the first visit after idle may take ~30–50 seconds to wake up. Because Java / OWASP Dependency-Check is not bundled in the lightweight container, the hosted instance automatically runs real `cdxgen` SBOM generation + live EPSS/KEV enrichment alongside the clearly labeled demonstration scanner fixture (or the **Offline Showcase** mode).
+
+To deploy your own copy for free on **Render** (no credit card required):
+1. Fork or push this repository to GitHub.
 2. Sign in to [render.com](https://render.com) with GitHub.
-3. Click **New + → Blueprint** (or **Web Service**), select `ahmedashraf75/SupplyChain-Sentinel`, choose the **Free** plan, and deploy.
+3. Click **New + → Blueprint**, select the repository, confirm the **Free** plan, and deploy.
 
 ---
 

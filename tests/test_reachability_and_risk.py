@@ -138,7 +138,7 @@ def test_risk_engine_all_four_decisions() -> None:
     )
     assert not_affected["decision"] == DECISION_NOT_AFFECTED
     assert not_affected["vex_eligible"] is True
-    assert not_affected["vex_justification"] == "vulnerable_code_not_in_execute_path"
+    assert not_affected["vex_justification"] == "code_not_reachable"
 
 
 def test_unknown_reachability_never_marked_not_affected() -> None:

@@ -56,7 +56,7 @@ def _has_not_affected_technical_proof(finding: dict[str, Any]) -> tuple[bool, st
         vuln_syms = ", ".join(sym.get("vulnerable_symbols") or [])
         return (
             True,
-            "vulnerable_code_not_in_execute_path",
+            "code_not_reachable",
             (
                 f"Source inspection confirmed package is imported only for safe functions "
                 f"({observed}); vulnerable symbol(s) [{vuln_syms}] are never referenced. "

@@ -1,0 +1,21 @@
+{
+  "policy_name": "SupplyChain Sentinel Custom SSVC-Inspired Policy",
+  "disclaimer": "Custom SSVC-inspired decision rules for educational risk assessment; not a certified or complete implementation of the official CISA/SEI SSVC specification.",
+  "application_context": {
+    "exposure": "internet-facing",
+    "data_sensitivity": "internal",
+    "notes": "Demo Express API runs as an internet-facing web service."
+  },
+  "thresholds": {
+    "critical_cvss_min": 9.0,
+    "high_cvss_min": 7.0,
+    "medium_cvss_min": 4.0,
+    "high_epss_min": 0.08,
+    "medium_epss_min": 0.02
+  },
+  "rules": {
+    "kev_triggers_fix_immediately_unless_not_affected": true,
+    "require_symbol_or_unused_proof_for_not_affected": true,
+    "never_mark_unknown_reachability_not_affected": true
+  }
+}

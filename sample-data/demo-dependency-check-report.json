@@ -1,0 +1,107 @@
+{
+  "reportSchema": "1.1",
+  "_comment": "DEMONSTRATION FIXTURE ONLY: Representative OWASP Dependency-Check format findings for demo-app components.",
+  "projectInfo": {
+    "name": "SupplyChain-Sentinel-Demo (Demonstration Fixture)",
+    "reportDate": "2026-11-30T00:00:00Z"
+  },
+  "dependencies": [
+    {
+      "isVirtual": true,
+      "fileName": "axios@0.21.1",
+      "packages": [
+        { "id": "pkg:npm/axios@0.21.1", "confidence": "HIGHEST" }
+      ],
+      "vulnerabilityIds": [
+        { "id": "cpe:2.3:a:axios:axios:0.21.1:*:*:*:*:node.js:*:*", "confidence": "HIGHEST" }
+      ],
+      "vulnerabilities": [
+        {
+          "name": "CVE-2021-3749",
+          "severity": "HIGH",
+          "cvssv3": { "baseScore": 7.5, "baseSeverity": "HIGH" },
+          "cwes": ["CWE-1333"],
+          "fixedVersion": "0.21.2",
+          "description": "axios is vulnerable to Inefficient Regular Expression Complexity (ReDoS) when trimming strings."
+        }
+      ]
+    },
+    {
+      "isVirtual": true,
+      "fileName": "lodash@4.17.20",
+      "packages": [
+        { "id": "pkg:npm/lodash@4.17.20", "confidence": "HIGHEST" }
+      ],
+      "vulnerabilityIds": [
+        { "id": "cpe:2.3:a:lodash:lodash:4.17.20:*:*:*:*:node.js:*:*", "confidence": "HIGHEST" }
+      ],
+      "vulnerabilities": [
+        {
+          "name": "CVE-2021-23337",
+          "severity": "HIGH",
+          "cvssv3": { "baseScore": 7.2, "baseSeverity": "HIGH" },
+          "cwes": ["CWE-94"],
+          "fixedVersion": "4.17.21",
+          "description": "lodash versions prior to 4.17.21 are vulnerable to Command Injection via the template function."
+        }
+      ]
+    },
+    {
+      "isVirtual": true,
+      "fileName": "minimist@1.2.5",
+      "packages": [
+        { "id": "pkg:npm/minimist@1.2.5", "confidence": "HIGHEST" }
+      ],
+      "vulnerabilityIds": [
+        { "id": "cpe:2.3:a:minimist_project:minimist:1.2.5:*:*:*:*:node.js:*:*", "confidence": "HIGHEST" }
+      ],
+      "vulnerabilities": [
+        {
+          "name": "CVE-2021-44906",
+          "severity": "CRITICAL",
+          "cvssv3": { "baseScore": 9.8, "baseSeverity": "CRITICAL" },
+          "cwes": ["CWE-1321"],
+          "fixedVersion": "1.2.6",
+          "description": "Minimist <=1.2.5 is vulnerable to Prototype Pollution via file index.js, function setKey()."
+        }
+      ]
+    },
+    {
+      "isVirtual": true,
+      "fileName": "qs@6.7.0",
+      "packages": [
+        { "id": "pkg:npm/qs@6.7.0", "confidence": "HIGHEST" }
+      ],
+      "vulnerabilityIds": [
+        { "id": "cpe:2.3:a:qs_project:qs:6.7.0:*:*:*:*:node.js:*:*", "confidence": "HIGHEST" }
+      ],
+      "vulnerabilities": [
+        {
+          "name": "CVE-2022-24999",
+          "severity": "HIGH",
+          "cvssv3": { "baseScore": 7.5, "baseSeverity": "HIGH" },
+          "cwes": ["CWE-1321"],
+          "fixedVersion": "6.7.3",
+          "description": "qs before 6.7.3 allows Prototype Pollution in Express query parsing."
+        }
+      ]
+    },
+    {
+      "isVirtual": true,
+      "fileName": "ms@2.0.0",
+      "packages": [
+        { "id": "pkg:npm/ms@2.0.0", "confidence": "HIGHEST" }
+      ],
+      "vulnerabilities": [
+        {
+          "name": "CVE-2017-20162",
+          "severity": "MEDIUM",
+          "cvssv3": { "baseScore": 5.3, "baseSeverity": "MEDIUM" },
+          "cwes": ["CWE-400"],
+          "fixedVersion": "2.0.0",
+          "description": "Synthetic low/medium priority example for ms timing utility (ReDoS on very long strings)."
+        }
+      ]
+    }
+  ]
+}

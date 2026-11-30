@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -166,6 +167,26 @@ def create_app(
 
 app = create_app()
 
+if os.environ.get("AUTO_SEED_ON_START") == "1":
+    reports_target = Path(app.config["REPORTS_DIR"])
+    if not (reports_target / "prioritized-report.json").exists():
+        try:
+            run_full_pipeline(
+                project_path=app.config["DEMO_APP_DIR"],
+                reports_dir=reports_target,
+                mode="auto",
+                regenerate_sbom=True,
+            )
+        except Exception:
+            run_full_pipeline(
+                project_path=app.config["DEMO_APP_DIR"],
+                reports_dir=reports_target,
+                mode="showcase",
+                regenerate_sbom=False,
+            )
+
 if __name__ == "__main__":
-    print("Starting SupplyChain Sentinel Dashboard on http://127.0.0.1:5000")
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    port = int(os.environ.get("PORT", "5000"))
+    host = os.environ.get("HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1")
+    print(f"Starting SupplyChain Sentinel Dashboard on http://{host}:{port}")
+    app.run(host=host, port=port, debug=False)

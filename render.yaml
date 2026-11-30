@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: supplychain-sentinel
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: AUTO_SEED_ON_START
+        value: "1"
